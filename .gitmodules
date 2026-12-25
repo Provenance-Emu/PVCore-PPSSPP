@@ -1,0 +1,4 @@
+[submodule "libretro_ppsspp"]
+	path = libretro_ppsspp
+	url = https://github.com/Provenance-Emu/ppsspp.git
+	branch = Provenance/develop
