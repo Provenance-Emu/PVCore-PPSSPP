@@ -2389,10 +2389,10 @@ let bridge = Target.target(name: "PVPPSSPPBridge", dependencies: bridgeDependenc
 let core = Target.target(name: "PVPPSSPP", dependencies: shared + ["PVPPSSPPBridge", .product(name: "Defaults", package: "Defaults")], path: ".",
                          exclude: exclusions(for: swiftSources, resources: ["PVPPSSPP/Core.plist"]), sources: swiftSources,
                          resources: [.process("PVPPSSPP/Core.plist")])
-let package = engineOnly ? Package(name: "PPSSPPEngine", platforms: [.iOS(.v17), .tvOS(.v17)],
+let package = engineOnly ? Package(name: "PPSSPPEngine", platforms: [.iOS(.v17), .tvOS(.v17), .macOS(.v14)],
                             products: [.library(name: "PPSSPPEngine", type: .static, targets: nativeTargets.map(\.name))],
                             targets: nativeTargets, cLanguageStandard: .gnu11, cxxLanguageStandard: .gnucxx17)
-    : Package(name: "PVCorePPSSPP", platforms: [.iOS(.v17), .tvOS(.v17)],
+    : Package(name: "PVCorePPSSPP", platforms: [.iOS(.v17), .tvOS(.v17), .macOS(.v14)],
                       products: [.library(name: "PVPPSSPP", targets: ["PVPPSSPP"]), .library(name: "PVPPSSPP-Dynamic", type: .dynamic, targets: ["PVPPSSPP"])],
                       dependencies: dependencies, targets: engineTargets + [ffmpeg, bridge, core], swiftLanguageModes: [.v5], cLanguageStandard: .gnu11, cxxLanguageStandard: .gnucxx17)
 
